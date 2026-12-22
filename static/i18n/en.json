@@ -408,6 +408,7 @@
   "places": "{booked} of {capacity} places",
   "you_are": "You are",
   "past": "This session is over.",
+  "running": "This session has already started.",
   "book_hint": "Uses 1 visit ({left} left). You can cancel up to {h}h before the start.",
   "mark_after_start": "Attendance can be marked once the session starts.",
   "remove": "Remove",

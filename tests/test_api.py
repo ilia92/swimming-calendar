@@ -239,6 +239,11 @@ class ApiTest(unittest.TestCase):
                          "too_far")
         self.assertEqual(a.call("POST", "/bookings", {"session_key": "%s@2026-10-23T18:00" % slot["id"]})[1]["error"],
                          "session_not_found")   # wrong weekday
+        sess = a.ok("GET", "/sessions?from=2026-10-22&to=2026-10-22")["sessions"][0]
+        self.assertEqual((sess["started"], sess["ended"], sess["can_book"]), (True, False, False))   # running
+        util.set_now(datetime(2026, 10, 22, 23, 0, tzinfo=config.tz()))
+        sess = a.ok("GET", "/sessions?from=2026-10-22&to=2026-10-22")["sessions"][0]
+        self.assertEqual((sess["started"], sess["ended"]), (True, True))
 
     def test_holiday_and_coach_cancellation(self):
         slot = self.make_slot(weekday=3)          # Thursday 2026-12-24 is Christmas Eve

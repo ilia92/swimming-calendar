@@ -1090,7 +1090,7 @@ function slotChip(s) {
     }, s.start, narrow() ? null : el('span', { class: 'slot-free' }, ' · ' + t('sessions.free_short', { n: s.free })));
   }
   if ((s.my_waitlist || []).length) return el('button', { type: 'button', class: 'chip slot wait', title: t('wait.on_list', { pos: s.my_waitlist[0].position }), onclick: open }, '⏳' + s.start);
-  const why = s.free === 0 ? t('sessions.full') + ' · ' + t('wait.join') : s.started ? t('session.past') : t('errors.too_far');
+  const why = s.free === 0 ? t('sessions.full') + ' · ' + t('wait.join') : s.started ? t(s.ended ? 'session.past' : 'session.running') : t('errors.too_far');
   return el('button', { type: 'button', class: 'chip slot off', title: why, onclick: open }, s.start);
 }
 
@@ -1283,7 +1283,7 @@ function swimmerSessionBody(s, inline) {
       act(async () => { for (const m of who) await api('POST', '/waitlist', { session_key: s.key, member: m }); }, t('wait.joined'));
     }, 'primary')));
   } else if (!own.length && !s.cancelled) {
-    out.push(el('p', { class: 'muted small' }, s.started ? t('session.past') : s.free === 0 ? t('sessions.full') : t('errors.too_far')));
+    out.push(el('p', { class: 'muted small' }, s.started ? t(s.ended ? 'session.past' : 'session.running') : s.free === 0 ? t('sessions.full') : t('errors.too_far')));
   }
   return out;
 }

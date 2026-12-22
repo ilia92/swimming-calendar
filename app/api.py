@@ -917,7 +917,7 @@ def list_sessions(ctx):
             bs = by_key.get(s["key"], [])
             taken = sum(1 for b in bs if _occupying(b, n))
             s = dict(s, booked=taken, free=max(0, s["capacity"] - taken),
-                     started=schedule.session_start(s) <= n)
+                     started=schedule.session_start(s) <= n, ended=schedule.session_end(s) <= n)
             if auth.is_coach(viewer):
                 s["attendees"] = sorted(({"booking_id": b["id"], "swimmer_id": b["swimmer_id"],
                                           "member": b.get("member"), "note": b.get("note"),
